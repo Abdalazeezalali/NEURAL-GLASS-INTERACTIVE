@@ -1,0 +1,88 @@
+body {
+            margin: 0;
+            background: #020205;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .pro-card {
+            width: 350px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            pointer-events: auto;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.1);
+        }
+
+        .pro-card:hover {
+            box-shadow: 0 0 50px rgba(255, 0, 234, 0.3);
+            border-color: rgba(255, 0, 234, 0.5);
+        }
+
+        .pro-card h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin: 0;
+            background: linear-gradient(90deg, #00d2ff, #ff00ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+        }
+
+        .pro-card p {
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-top: 10px;
+        }
+
+        .status-bar {
+            position: absolute;
+            bottom: 20px;
+            width: 80%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 1px;
+            overflow: hidden;
+        }
+
+        .status-progress {
+            width: 0%;
+            height: 100%;
+            background: #ff00ea;
+            box-shadow: 0 0 10px #ff00ea;
+            animation: loading 3s infinite;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; left: 0%; }
+            50% { width: 100%; left: 0%; }
+            100% { width: 0%; left: 100%; }
+        }
